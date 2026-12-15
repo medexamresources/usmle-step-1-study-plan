@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USMLE Step 1 Study Plan – 10 Tips</title>
+    <!-- Font Awesome for icons (optional but nice) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ----- GLOBAL RESET & VARIABLES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a4b7a;
+            --primary-light: #1e6f9f;
+            --accent: #2e9aff;
+            --bg-light: #f5f9fe;
+            --text-dark: #1e2b3c;
+            --text-soft: #2c3e50;
+            --card-bg: #ffffff;
+            --border-radius: 16px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ----- HEADER ----- */
+        .article-header {
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            width: 100%;
+            background: linear-gradient(135deg, #0a2e4a 0%, #1a5a8c 100%);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            color: white;
+            box-shadow: 0 20px 30px -10px rgba(10, 46, 74, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-header::after {
+            content: "🩺";
+            position: absolute;
+            right: -10px;
+            bottom: -30px;
+            font-size: 10rem;
+            opacity: 0.08;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .article-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            max-width: 800px;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .article-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+            font-weight: 400;
+        }
+
+        /* ----- MAIN LAYOUT: CONTENT + SIDEBAR (TOC) ----- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .main-content {
+            flex: 2 1 600px;
+            min-width: 0;
+        }
+
+        .toc-sidebar {
+            flex: 1 1 280px;
+            position: sticky;
+            top: 1.5rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.8rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(46, 154, 255, 0.15);
+            max-height: calc(100vh - 3rem);
+            overflow-y: auto;
+        }
+
+        /* ----- TABLE OF CONTENTS STYLING ----- */
+        .toc-sidebar h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e6f0fa;
+            padding-bottom: 0.8rem;
+        }
+
+        .toc-sidebar h3 i {
+            color: var(--accent);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 0.7rem;
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .toc-list a:hover {
+            background: #eef6ff;
+            color: var(--primary);
+            border-left-color: var(--accent);
+        }
+
+        .toc-list a i {
+            font-size: 0.8rem;
+            color: var(--accent);
+            width: 1.2rem;
+        }
+
+        .toc-faq {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #d0e2f2;
+        }
+
+        .toc-faq a {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ----- ARTICLE CONTENT CARDS / STYLES ----- */
+        .article-body {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(46, 154, 255, 0.1);
+        }
+
+        .article-body p {
+            margin-bottom: 1.2rem;
+            color: var(--text-soft);
+            font-size: 1.02rem;
+        }
+
+        .article-body h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 2.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+            position: relative;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0eef9;
+        }
+
+        .article-body h2:first-of-type {
+            margin-top: 0.2rem;
+        }
+
+        .article-body h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-soft);
+        }
+
+        .article-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.8rem 0;
+            border-radius: 14px;
+            border: 1px solid #dfeaf4;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+
+        th {
+            background: #e9f2fc;
+            color: #0a3a5e;
+            font-weight: 600;
+            padding: 0.9rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid #b8d6f0;
+        }
+
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e2edf7;
+            color: #1f3a57;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f6fbff;
+        }
+
+        /* Images */
+        .article-image {
+            margin: 2rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.15);
+            background: #eef4fa;
+        }
+
+        .article-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .article-image img:hover {
+            transform: scale(1.01);
+        }
+
+        .image-caption {
+            font-size: 0.85rem;
+            color: #557a9a;
+            padding: 0.6rem 1rem 0.9rem;
+            text-align: center;
+            background: #ffffff;
+            border-top: 1px solid #e0ecf7;
+            font-style: italic;
+        }
+
+        /* FAQ styling */
+        .faq-item {
+            margin: 1.6rem 0;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #e1effa;
+        }
+
+        .faq-item h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .faq-item h4 i {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .faq-item p {
+            margin-bottom: 0.2rem;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .toc-sidebar {
+                position: static;
+                width: 100%;
+                order: 1;
+                max-height: none;
+                margin-bottom: 1.5rem;
+            }
+
+            .main-content {
+                order: 2;
+            }
+
+            .article-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .article-header {
+                padding: 2rem 1.5rem;
+            }
+
+            body {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .article-body {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .article-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .toc-sidebar {
+                padding: 1.2rem;
+            }
+
+            .article-body h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        :target {
+            scroll-margin-top: 2rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* External link styling (optional) */
+        .article-body a {
+            color: var(--primary-light);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+        }
+
+        .article-body a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="article-header">
+        <h1>Top 10 Tips to Build the Best USMLE Step 1 Study Plan</h1>
+        <p>Structured study plan, question practice, active recall, and progress tracking — everything you need for a confident exam day.</p>
+    </header>
+
+    <!-- MAIN CONTAINER (CONTENT + SIDEBAR TOC) -->
+    <div class="container">
+
+        <!-- MAIN ARTICLE CONTENT -->
+        <main class="main-content">
+            <article class="article-body">
+
+                <!-- Intro paragraphs -->
+                <p>Preparing for the USMLE Step 1 exam requires more than simply reading textbooks and memorizing medical concepts. Students need a structured study plan that combines strong foundational knowledge, regular question practice, active recall, and consistent progress tracking.</p>
+                <p>A well-organized study schedule helps medical students manage their preparation time, identify weak subjects, and build confidence before exam day. Whether a student is preparing for the first time or repeating the exam, following an effective strategy can make the process more manageable.</p>
+                <p>The following ten tips explain how to create a practical USMLE Step 1 study plan and identify useful resources for preparation.</p>
+
+                <!-- Image 1: medical study concept -->
+                <div class="article-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80" alt="Medical student studying with books and laptop" loading="lazy">
+                    <div class="image-caption">Structured planning is the foundation of USMLE Step 1 success</div>
+                </div>
+
+                <!-- 1 -->
+                <h2 id="tip1">1. Understand the USMLE Step 1 Exam Format</h2>
+                <p>Before creating a study schedule, students should understand what the USMLE Step 1 exam evaluates. The examination focuses on the application of basic science concepts to clinical scenarios rather than simple memorization.</p>
+                <p><strong>Important subjects include:</strong></p>
+                <ul>
+                    <li>Anatomy</li>
+                    <li>Physiology</li>
+                    <li>Biochemistry</li>
+                    <li>Pathology</li>
+                    <li>Pharmacology</li>
+                    <li>Microbiology</li>
+                    <li>Immunology</li>
+                    <li>Behavioral sciences</li>
+                </ul>
+                <p>Understanding the major subject areas helps students organize their preparation and decide how much time to dedicate to each topic.</p>
+
+                <!-- 2 -->
+                <h2 id="tip2">2. Evaluate Current Knowledge Before Starting</h2>
+                <p>A study plan should begin with an honest assessment of existing knowledge. Students who understand their strengths and weaknesses can allocate their preparation time more effectively.</p>
+                <p>A baseline assessment or practice test can help identify areas that require additional revision.</p>
+                <p><strong>For example:</strong></p>
+                <ul>
+                    <li>Weak pathology knowledge may require additional concept review.</li>
+                    <li>Low performance in pharmacology may indicate a need for regular drug-related question practice.</li>
+                    <li>Difficulty with clinical scenarios may require more question-bank exercises.</li>
+                </ul>
+                <p>This initial assessment provides a starting point for measuring improvement throughout preparation.</p>
+
+                <!-- 3 -->
+                <h2 id="tip3">3. Create a Realistic Weekly Study Schedule</h2>
+                <p>A realistic schedule is more effective than an extremely demanding timetable that becomes difficult to maintain.</p>
+                <p>Students should divide their preparation into manageable daily sessions and assign specific subjects to different days.</p>
+                <p><strong>Example of a weekly USMLE Step 1 study schedule:</strong></p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Day</th><th>Main Focus</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Monday</td><td>Cardiovascular system</td></tr>
+                            <tr><td>Tuesday</td><td>Respiratory system</td></tr>
+                            <tr><td>Wednesday</td><td>Renal system</td></tr>
+                            <tr><td>Thursday</td><td>Gastrointestinal system</td></tr>
+                            <tr><td>Friday</td><td>Endocrine and reproductive systems</td></tr>
+                            <tr><td>Saturday</td><td>Mixed questions and weak topics</td></tr>
+                            <tr><td>Sunday</td><td>Revision and progress review</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>The schedule can be adjusted according to individual preparation levels, available study hours, and examination dates.</p>
+
+                <!-- Image 2: calendar/planner -->
+                <div class="article-image">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&auto=format&fit=crop&q=80" alt="Weekly planner and calendar for study schedule" loading="lazy">
+                    <div class="image-caption">A realistic weekly plan keeps you consistent and focused</div>
+                </div>
+
+                <!-- 4 -->
+                <h2 id="tip4">4. Use High-Quality Study Resources</h2>
+                <p>Choosing reliable study resources is an important part of effective USMLE Step 1 preparation. Students should prioritize platforms that offer structured learning, question practice, clear explanations, and personalized academic support.</p>
+                <p><strong>Some useful platforms include:</strong></p>
+                <ul>
+                    <li><strong>DedicatedPrep:</strong> Students who need personalized academic guidance can explore its <a href="https://dedicatedprep.com/usmle-step-1/" rel="dofollow" target="_blank">USMLE Step 1 Tutor</a> support to improve their understanding of difficult concepts, identify knowledge gaps, and follow a more structured preparation approach.</li>
+                    <li><strong>AMBOSS:</strong> Provides a medical knowledge library, clinical explanations, and question-bank practice to help students strengthen their understanding of basic medical sciences. <a href="https://www.amboss.com/" rel="nofollow" target="_blank">Visit AMBOSS</a></li>
+                    <li><strong>Lecturio:</strong> Offers video lectures, medical courses, and practice questions that students can use to review important concepts and reinforce their knowledge. <a href="https://www.lecturio.com/" rel="nofollow" target="_blank">Visit Lecturio</a></li>
+                </ul>
+                <p>Rather than collecting too many resources, students should select a manageable combination based on their learning needs and use it consistently.</p>
+
+                <!-- 5 -->
+                <h2 id="tip5">5. Practice Questions Every Day</h2>
+                <p>Question practice should be a regular part of a USMLE Step 1 study plan. It helps students apply theoretical knowledge to clinical situations and become familiar with examination-style questions.</p>
+                <p>Students can begin with a manageable number of questions each day and gradually increase the workload.</p>
+                <p><strong>An effective question-practice routine includes:</strong></p>
+                <ul>
+                    <li>Attempt questions without immediately checking the answers.</li>
+                    <li>Read explanations carefully, including explanations for incorrect options.</li>
+                    <li>Identify the concepts behind incorrect answers.</li>
+                    <li>Record recurring mistakes.</li>
+                    <li>Revisit difficult topics during revision sessions.</li>
+                </ul>
+                <p>The goal should not be to complete the highest number of questions but to understand the reasoning behind each answer.</p>
+
+                <!-- 6 -->
+                <h2 id="tip6">6. Apply Active Recall and Spaced Repetition</h2>
+                <p>Simply rereading notes can create a false sense of understanding. Active recall encourages students to retrieve information from memory instead of passively reviewing it.</p>
+                <p><strong>Useful techniques include:</strong></p>
+                <ul>
+                    <li>Flashcards for important medical facts.</li>
+                    <li>Anki for spaced repetition.</li>
+                    <li>Self-testing after completing a topic.</li>
+                    <li>Explaining difficult concepts in simple language.</li>
+                    <li>Revisiting previously studied subjects at regular intervals.</li>
+                </ul>
+                <p>Spaced repetition helps students review information over increasing intervals, making it easier to retain important concepts during a lengthy preparation period.</p>
+
+                <!-- Image 3: flashcards / anki -->
+                <div class="article-image">
+                    <img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=800&auto=format&fit=crop&q=80" alt="Flashcards and active recall study session" loading="lazy">
+                    <div class="image-caption">Active recall and spaced repetition boost long-term retention</div>
+                </div>
+
+                <!-- 7 -->
+                <h2 id="tip7">7. Evaluate Progress Through Practice Assessments</h2>
+                <p>Practice assessments provide useful information about preparation progress. They can help students identify knowledge gaps, evaluate their understanding, and determine which subjects require additional attention.</p>
+                <p>Students should avoid taking assessments only to achieve a particular score. Instead, they should carefully analyze the results.</p>
+                <p><strong>After each assessment, students can:</strong></p>
+                <ul>
+                    <li>Identify subjects with lower performance.</li>
+                    <li>Review incorrect answers.</li>
+                    <li>Compare performance across assessments.</li>
+                    <li>Adjust the upcoming study schedule.</li>
+                    <li>Focus on recurring weaknesses.</li>
+                </ul>
+                <p>Regular evaluation helps students understand whether their current study strategy is effective or requires adjustments.</p>
+
+                <!-- 8 -->
+                <h2 id="tip8">8. Focus on Weak Areas Instead of Repeating Strong Topics</h2>
+                <p>Many students spend too much time reviewing subjects they already understand. Although revision is important, an effective study plan should give additional attention to weaker areas.</p>
+                <p>For example, a student who performs well in anatomy but struggles with biochemistry should allocate more revision time to biochemistry.</p>
+                <p><strong>A simple progress tracker can help organize this process:</strong></p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Subject</th><th>Current Understanding</th><th>Next Action</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Anatomy</td><td>Strong</td><td>Weekly revision</td></tr>
+                            <tr><td>Physiology</td><td>Moderate</td><td>Practice more questions</td></tr>
+                            <tr><td>Biochemistry</td><td>Weak</td><td>Review concepts and revise</td></tr>
+                            <tr><td>Pharmacology</td><td>Moderate</td><td>Flashcards and question practice</td></tr>
+                            <tr><td>Pathology</td><td>Strong</td><td>Mixed question practice</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>This approach helps students use their preparation time more efficiently.</p>
+
+                <!-- 9 -->
+                <h2 id="tip9">9. Maintain Consistency and Avoid Burnout</h2>
+                <p>USMLE Step 1 preparation can be demanding, especially when students combine it with medical school responsibilities or other commitments.</p>
+                <p>Studying for extremely long hours without breaks may negatively affect concentration and retention.</p>
+                <p><strong>Students should maintain a balanced routine that includes:</strong></p>
+                <ul>
+                    <li>Consistent sleep.</li>
+                    <li>Short breaks between study sessions.</li>
+                    <li>Regular physical activity.</li>
+                    <li>Realistic daily targets.</li>
+                    <li>Weekly progress reviews.</li>
+                </ul>
+                <p>Consistency over several months is generally more sustainable than studying intensely for a few days and then losing momentum.</p>
+
+                <!-- 10 -->
+                <h2 id="tip10">10. Consider Academic Guidance When Needed</h2>
+                <p>Some students can manage their preparation independently, while others may benefit from additional academic support.</p>
+                <p>Students who repeatedly struggle with difficult concepts, cannot maintain a study routine, or need personalized feedback may consider working with an experienced USMLE Step 1 tutor.</p>
+                <p>A suitable tutor can help students understand challenging topics, identify learning gaps, and organize a more structured preparation strategy.</p>
+                <p>Before choosing any tutoring service, students should review the teaching approach, mentor experience, available support, and suitability for their individual learning needs.</p>
+
+                <!-- FAQ SECTION -->
+                <h2 id="faq">Frequently Asked Questions (FAQs)</h2>
+
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> 1. How long does it take to prepare for USMLE Step 1?</h4>
+                    <p>Preparation time varies depending on a student's medical knowledge, available study hours, and familiarity with the exam format. Many students dedicate several months to preparation. A realistic schedule should allow enough time for concept review, question practice, and self-assessments.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> 2. What is the best way to study for USMLE Step 1?</h4>
+                    <p>An effective approach combines structured content review, daily question-bank practice, active recall, spaced repetition, and regular practice assessments. Students should also spend sufficient time reviewing incorrect answers and improving weak subjects.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> 3. Which resources are useful for USMLE Step 1 preparation?</h4>
+                    <p>Useful resources include AMBOSS for medical knowledge and question practice, Lecturio for video lectures and medical courses, and flashcard tools such as Anki for spaced repetition. Students can select resources according to their individual learning needs.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> 4. Is a USMLE Step 1 tutor necessary?</h4>
+                    <p>A tutor is not necessary for every student. Many students prepare independently using structured study plans and reliable resources. However, students who need personalized explanations, guidance with difficult subjects, or help maintaining a study schedule may benefit from working with a USMLE Step 1 tutor.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4><i class="fas fa-question-circle"></i> 5. How many questions should students practice daily for USMLE Step 1?</h4>
+                    <p>The number depends on the student's preparation stage and available time. Beginners may start with a smaller question set to focus on understanding explanations, while more experienced students may gradually increase their daily workload. Reviewing questions carefully is more important than completing a large number without understanding them.</p>
+                </div>
+
+                <!-- Final Thoughts -->
+                <h2 id="final">Final Thoughts</h2>
+                <p>Building the best USMLE Step 1 study plan requires realistic scheduling, reliable learning resources, consistent question practice, and regular progress evaluation.</p>
+                <p>Students should focus on understanding medical concepts rather than memorizing information without context. Combining question-bank practice, medical learning platforms, active recall, and regular revision can help create a more organized preparation process.</p>
+                <p>With a consistent routine and a clear understanding of individual learning needs, students can make their USMLE Step 1 preparation more focused and manageable.</p>
+
+            </article>
+        </main>
+
+        <!-- TOC SIDEBAR (sticky on desktop, top on mobile) -->
+        <aside class="toc-sidebar">
+            <h3><i class="fas fa-list-ul"></i> Table of Contents</h3>
+            <ul class="toc-list">
+                <li><a href="#tip1"><i class="fas fa-angle-right"></i> 1. Exam Format</a></li>
+                <li><a href="#tip2"><i class="fas fa-angle-right"></i> 2. Evaluate Knowledge</a></li>
+                <li><a href="#tip3"><i class="fas fa-angle-right"></i> 3. Weekly Schedule</a></li>
+                <li><a href="#tip4"><i class="fas fa-angle-right"></i> 4. Study Resources</a></li>
+                <li><a href="#tip5"><i class="fas fa-angle-right"></i> 5. Daily Questions</a></li>
+                <li><a href="#tip6"><i class="fas fa-angle-right"></i> 6. Active Recall</a></li>
+                <li><a href="#tip7"><i class="fas fa-angle-right"></i> 7. Practice Assessments</a></li>
+                <li><a href="#tip8"><i class="fas fa-angle-right"></i> 8. Focus on Weak Areas</a></li>
+                <li><a href="#tip9"><i class="fas fa-angle-right"></i> 9. Consistency & Burnout</a></li>
+                <li><a href="#tip10"><i class="fas fa-angle-right"></i> 10. Academic Guidance</a></li>
+            </ul>
+            <div class="toc-faq">
+                <ul class="toc-list">
+                    <li><a href="#faq"><i class="fas fa-question-circle"></i> FAQs</a></li>
+                    <li><a href="#final"><i class="fas fa-flag-checkered"></i> Final Thoughts</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Smooth scroll already handled by CSS. Optional active TOC highlight -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tocLinks = document.querySelectorAll('.toc-list a');
+            const sections = Array.from(tocLinks).map(link => {
+                const id = link.getAttribute('href');
+                if (id && id.startsWith('#')) {
+                    return document.querySelector(id);
+                }
+                return null;
+            }).filter(Boolean);
+
+            if (sections.length === 0) return;
+
+            function highlightTOC() {
+                let currentSection = '';
+                const scrollPosition = window.scrollY + 100;
+                sections.forEach(section => {
+                    if (section.offsetTop <= scrollPosition) {
+                        currentSection = section.id;
+                    }
+                });
+
+                tocLinks.forEach(link => {
+                    link.style.fontWeight = '500';
+                    link.style.background = 'transparent';
+                    link.style.borderLeftColor = 'transparent';
+                    if (link.getAttribute('href') === '#' + currentSection) {
+                        link.style.fontWeight = '700';
+                        link.style.background = '#eef6ff';
+                        link.style.borderLeftColor = '#2e9aff';
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', highlightTOC);
+            highlightTOC();
+        });
+    </script>
+</body>
+</html>
